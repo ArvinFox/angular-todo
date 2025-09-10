@@ -1,0 +1,107 @@
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+.todo-container h1 {
+    font-weight: 700;
+}
+
+.todo-container {
+    width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    border: 2px solid #60a062;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: 1s;
+}
+
+.todo-container:hover{
+    border: 2px solid #79ea7e;
+    background-color: #f1fbf1;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+li label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.counter {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+    transition: 0.8s;
+}
+
+button:hover {
+    background-color: #22ff2d;
+}
+
+.clear-btn {
+    background-color: #bc342a;
+}
+
+.clear-btn:hover {
+    background-color: #ff0000;
+}
+
+.delete-btn {
+    margin-left: 10px;
+    background-color: #c57f17;
+}
+
+.delete-btn:hover {
+    background-color: #fb8c00;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  flex-wrap: wrap; /* allows wrapping if text is too long */
+}
+
+li span {
+  display: inline-block;
+  max-width: 250px; /* or adjust based on container */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+    cursor: pointer;
+}
