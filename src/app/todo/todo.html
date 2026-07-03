@@ -1,21 +1,99 @@
 <div class="todo-container">
-    <h1>My Todo App</h1>
+  <div class="todo-header">
+    <h1>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary-color);">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      TaskFlow
+    </h1>
+    <button (click)="toggleTheme()" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+      <svg *ngIf="isDarkMode" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <svg *ngIf="!isDarkMode" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
 
-    <div class="input-section">
-        <input [(ngModel)]="newTodo" placeholder="Enter a task">
-        <button (click)="addTodo()">Add</button>
-        <button (click)="clearAll()" class="clear-btn">Clear All</button>
+  <div class="input-section">
+    <input [(ngModel)]="newTodo" (keyup.enter)="addTodo()" placeholder="What needs to be done?" class="task-input" id="todo-input">
+    <button (click)="addTodo()" class="add-btn" id="add-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      Add
+    </button>
+  </div>
+
+  <!-- Progress Section -->
+  <div class="progress-section" *ngIf="todos.length > 0" id="progress-bar-section">
+    <div class="progress-info">
+      <span>Task Progress</span>
+      <span>{{ getCompletionPercentage() }}%</span>
     </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" [style.width.%]="getCompletionPercentage()"></div>
+    </div>
+  </div>
 
-    <p class="counter">Remaining Tasks: {{ remainingTasks() }}</p>
+  <div class="info-bar" *ngIf="todos.length > 0">
+    <span class="counter" id="remaining-counter">{{ remainingTasks() }} task{{ remainingTasks() !== 1 ? 's' : '' }} remaining</span>
+    <button (click)="clearAll()" class="clear-btn" id="clear-all-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"></path>
+      </svg>
+      Clear All
+    </button>
+  </div>
 
-    <ul>
-        <li *ngFor="let todo of todos; let i = index">
-            <label>
-                <input type="checkbox" [(ngModel)]="todo.completed">
-                <span [class.completed]="todo.completed">{{ todo.text }}</span>
-            </label>
-            <button (click)="deleteTodo(i)" class="delete-btn">Delete</button>
-        </li>
-    </ul>
+  <ul *ngIf="todos.length > 0">
+    <li *ngFor="let todo of todos; let i = index">
+      <label class="todo-label">
+        <div class="checkbox-wrapper">
+          <input type="checkbox" [(ngModel)]="todo.completed" (change)="saveTodos()" class="todo-checkbox" [id]="'todo-checkbox-' + i">
+          <span class="custom-checkbox"></span>
+        </div>
+        <span class="todo-text" [class.completed]="todo.completed">{{ todo.text }}</span>
+      </label>
+      <button (click)="deleteTodo(i)" class="delete-btn" [id]="'delete-btn-' + i" aria-label="Delete Todo">
+        <svg viewBox="0 0 24 24">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+      </button>
+    </li>
+  </ul>
+
+  <div *ngIf="todos.length === 0" style="text-align: center; padding: 30px 10px; color: var(--text-muted);" id="empty-state">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 12px; opacity: 0.5;">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="8" x2="12" y2="12"></line>
+      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </svg>
+    <p style="font-weight: 500; font-size: 1rem;">No tasks yet!</p>
+    <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 4px;">Add a task above to get started.</p>
+  </div>
 </div>
+
+<!-- Toast Notifications Container -->
+<div class="toast-container" id="toast-notifications">
+  <div *ngFor="let toast of toasts" class="toast" [class.error]="toast.type === 'error'">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="8" x2="12" y2="12"></line>
+      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </svg>
+    <span>{{ toast.message }}</span>
+  </div>
+</div>
+
